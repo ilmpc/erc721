@@ -3,11 +3,12 @@
 pragma solidity ^0.8.22;
 
 import {ERC721Upgradeable} from "@openzeppelin/contracts-upgradeable/token/ERC721/ERC721Upgradeable.sol";
-import {ERC721PausableUpgradeable} from "@openzeppelin/contracts-upgradeable/token/ERC721/extensions/ERC721PausableUpgradeable.sol";
+import {ERC721PausableUpgradeable} from
+    "@openzeppelin/contracts-upgradeable/token/ERC721/extensions/ERC721PausableUpgradeable.sol";
 import {Initializable} from "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
 import {OwnableUpgradeable} from "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
 
-contract MyToken is Initializable, ERC721Upgradeable, ERC721PausableUpgradeable, OwnableUpgradeable {
+contract POAP is Initializable, ERC721Upgradeable, ERC721PausableUpgradeable, OwnableUpgradeable {
     uint256 private _nextTokenId;
 
     /// @custom:oz-upgrades-unsafe-allow constructor
@@ -15,8 +16,8 @@ contract MyToken is Initializable, ERC721Upgradeable, ERC721PausableUpgradeable,
         _disableInitializers();
     }
 
-    function initialize(address initialOwner) public initializer {
-        __ERC721_init("MyToken", "MTK");
+    function initialize(address initialOwner, string memory _name, string memory _symbol) public initializer {
+        __ERC721_init(_name, _symbol);
         __ERC721Pausable_init();
         __Ownable_init(initialOwner);
     }
